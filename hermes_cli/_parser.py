@@ -64,7 +64,7 @@ def build_top_level_parser():
     """
     parser = argparse.ArgumentParser(
         prog="Clara",
-        description="Clara personal agent - Hermes runtime trimmed for local-first personal use",
+        description="Clara — your personal AI agent, built on Hermes runtime",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=_EPILOGUE,
     )
@@ -218,7 +218,7 @@ def build_top_level_parser():
     chat_parser = subparsers.add_parser(
         "chat",
         help="Interactive chat with the agent",
-        description="Start an interactive chat session with Hermes Agent",
+        description="Start an interactive chat session with Clara",
     )
     chat_parser.add_argument(
         "-q", "--query", help="Single query (non-interactive mode)"
