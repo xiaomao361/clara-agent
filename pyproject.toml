@@ -42,25 +42,25 @@ dependencies = [
   # extra and gets lazy-installed via `tools/lazy_deps.py` when the
   # user picks that backend. Smaller `dependencies` = smaller blast
   # radius for the next supply-chain attack.
-  "openai==2.24.0",
-  "python-dotenv==1.2.2",
-  "fire==0.7.1",
-  "httpx[socks]==0.28.1",
-  "rich==14.3.3",
-  "tenacity==9.1.4",
-  "pyyaml==6.0.3",
-  "ruamel.yaml==0.18.17",
-  "requests==2.33.0",  # CVE-2026-25645
-  "jinja2==3.1.6",
+  "openai>=1.50.0",
+  "python-dotenv>=1.0.0",
+  "fire>=0.7.1",
+  "httpx[socks]>=0.25.0",
+  "rich>=13.0.0",
+  "tenacity>=8.0.0",
+  "pyyaml>=6.0",
+  "ruamel.yaml>=0.18.0",
+  "requests>=2.31.0",  # CVE-2026-25645
+  "jinja2>=3.1.0",
   # Bumped from 2.12.5 to 2.13.4 to pull in pydantic-core 2.46.4.
   # pydantic-core 2.41.5 (pulled by 2.12.5) segfaults when the OpenAI SDK's
   # Responses API resource is exercised from a non-main thread, which is the
   # codex_responses dispatch in agent/chat_completion_helpers.py:_call.
-  "pydantic==2.13.4",
+  "pydantic>=2.0.0",
   # Interactive CLI (prompt_toolkit is used directly by cli.py)
-  "prompt_toolkit==3.0.52",
+  "prompt_toolkit>=3.0.0",
   # Cron scheduler (built-in feature — scheduled cron/interval jobs use croniter).
-  "croniter==6.0.0",
+  "croniter>=2.0.0",
   # Markdown -> HTML conversion for rich message delivery (Matrix
   # `formatted_body`, and the `send_message` tool's HTML path). Now on the
   # DEFAULT delivery path, not matrix-specific: without it both
@@ -70,9 +70,9 @@ dependencies = [
   # (~108KB, no compiled extensions, no platform constraints), so unlike the
   # matrix extra's `mautrix`/`python-olm` it's safe to ship everywhere — keeps
   # it out of the lazy-install path that exists only for the heavy matrix deps.
-  "Markdown==3.10.2",
+  "Markdown>=3.5.0",
   # Skills Hub (GitHub App JWT auth — optional, only needed for bot identity)
-  "PyJWT[crypto]==2.12.1",  # CVE-2026-32597
+  "PyJWT[crypto]>=2.12.1",  # CVE-2026-32597
   # Windows has no IANA tzdata shipped with the OS, so Python's ``zoneinfo``
   # (PEP 615) raises ``ZoneInfoNotFoundError`` for every non-UTC timezone
   # out of the box.  ``tzdata`` ships the Olson database as a data package
@@ -84,9 +84,9 @@ dependencies = [
   # macOS and Windows.  It replaces POSIX-only idioms like `os.kill(pid, 0)`
   # (which is a silent killer on Windows — see CONTRIBUTING.md) and
   # `os.killpg` (which doesn't exist on Windows).
-  "psutil==7.2.2",
+  "psutil>=5.9.0",
   # .gitignore-aware file matching for desktop build stamp.
-  "pathspec==1.1.1",
+  "pathspec>=0.11.0",
   "fastapi>=0.104.0,<1",
   "uvicorn[standard]>=0.24.0,<1",
   "ptyprocess>=0.7.0,<1; sys_platform != 'win32'",
@@ -98,7 +98,7 @@ dependencies = [
   # libs required for the codecs we use, so it's safe to ship in the base
   # install rather than gating it behind an extra + a mid-session lazy install
   # (which deadlocked the CLI under prompt_toolkit — see #40490).
-  "Pillow==12.2.0",
+  "Pillow>=10.0.0",
 ]
 
 [project.optional-dependencies]

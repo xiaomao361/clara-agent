@@ -1,0 +1,4 @@
+[console_scripts]
+Clara = hermes_cli.main:main
+clara = hermes_cli.main:main
+clara-agent = run_agent:main
