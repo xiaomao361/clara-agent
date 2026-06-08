@@ -1,0 +1,1 @@
+"""Stub — firecrawl browser removed."""
