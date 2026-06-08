@@ -276,6 +276,12 @@ CLARA_ENABLED_COMMANDS = {
     "computer-use",
     "prompt-size",
     "completion",
+    "gateway",
+    "setup",
+    "skills",
+    "cron",
+    "send",
+    "plugins",
 }
 
 
