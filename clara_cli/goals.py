@@ -216,10 +216,10 @@ def _get_session_db() -> Optional[Any]:
     non-standard launchers can still use the GoalManager.
     """
     try:
-        from clara_constants import get_hermes_home
+        from clara_constants import get_clara_home
         from clara_state import SessionDB
 
-        home = str(get_hermes_home())
+        home = str(get_clara_home())
     except Exception as exc:  # pragma: no cover
         logger.debug("GoalManager: SessionDB bootstrap failed (%s)", exc)
         return None

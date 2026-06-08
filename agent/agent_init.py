@@ -49,7 +49,7 @@ from agent.tool_guardrails import (
 )
 from clara_cli.config import cfg_get
 from clara_cli.timeouts import get_provider_request_timeout
-from clara_constants import get_hermes_home
+from clara_constants import get_clara_home
 from utils import base_url_host_matches
 
 # Use the same logger name as run_agent so tests patching ``run_agent.logger``
@@ -1024,7 +1024,7 @@ def init_agent(
         os.environ["HERMES_SESSION_ID"] = agent.session_id
 
     # Session logs go into ~/.hermes/sessions/ alongside gateway sessions
-    hermes_home = get_hermes_home()
+    hermes_home = get_clara_home()
     agent.logs_dir = hermes_home / "sessions"
     agent.logs_dir.mkdir(parents=True, exist_ok=True)
     # Per-session JSON snapshot writer (~/.hermes/sessions/session_{sid}.json)
@@ -1142,7 +1142,7 @@ def init_agent(
                     _init_kwargs = {
                         "session_id": agent.session_id,
                         "platform": platform or "cli",
-                        "hermes_home": str(get_hermes_home()),
+                        "hermes_home": str(get_clara_home()),
                         "agent_context": "primary",
                     }
                     # Thread session title for memory provider scoping
@@ -1595,7 +1595,7 @@ def init_agent(
         try:
             agent.context_compressor.on_session_start(
                 agent.session_id,
-                hermes_home=str(get_hermes_home()),
+                hermes_home=str(get_clara_home()),
                 platform=agent.platform or "cli",
                 model=agent.model,
                 context_length=getattr(agent.context_compressor, "context_length", 0),

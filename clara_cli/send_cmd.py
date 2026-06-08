@@ -221,8 +221,8 @@ def _load_hermes_env() -> None:
         load_dotenv = None  # type: ignore[assignment]
 
     try:
-        from clara_cli.config import get_hermes_home
-        home = get_hermes_home()
+        from clara_cli.config import get_clara_home
+        home = get_clara_home()
     except Exception:
         return
 

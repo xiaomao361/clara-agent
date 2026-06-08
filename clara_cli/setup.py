@@ -132,7 +132,7 @@ def _set_reasoning_effort(config: Dict[str, Any], effort: str) -> None:
 from clara_cli.config import (
     cfg_get,
     DEFAULT_CONFIG,
-    get_hermes_home,
+    get_clara_home,
     get_config_path,
     get_env_path,
     load_config,
@@ -142,7 +142,7 @@ from clara_cli.config import (
     get_env_value,
     ensure_hermes_home,
 )
-# display_hermes_home imported lazily at call sites (stale-module safety during hermes update)
+# display_clara_home imported lazily at call sites (stale-module safety during hermes update)
 
 from clara_cli.colors import Colors, color
 
@@ -573,7 +573,7 @@ def _print_setup_summary(config: dict, hermes_home):
         print_warning(
             "Some tools are disabled. Run 'hermes setup tools' to configure them,"
         )
-        from clara_constants import display_hermes_home as _dhh
+        from clara_constants import display_clara_home as _dhh
         print_warning(f"or edit {_dhh()}/.env directly to add the missing API keys.")
         print()
 
@@ -597,7 +597,7 @@ def _print_setup_summary(config: dict, hermes_home):
     print()
 
     # Show file locations prominently
-    from clara_constants import display_hermes_home as _dhh
+    from clara_constants import display_clara_home as _dhh
     print(color(f"📁 All your files are in {_dhh()}/:", Colors.CYAN, Colors.BOLD))
     print()
     print(f"   {color('Settings:', Colors.YELLOW)}  {get_config_path()}")
@@ -1035,7 +1035,7 @@ def _setup_tts_provider(config: dict):
                     save_env_value("XAI_API_KEY", api_key)
                     print_success("xAI TTS API key saved")
                 else:
-                    from clara_constants import display_hermes_home as _dhh
+                    from clara_constants import display_clara_home as _dhh
                     print_warning(
                         "No xAI API key provided for TTS. Configure XAI_API_KEY "
                         f"via hermes setup model or {_dhh()}/.env to use xAI TTS. "
@@ -1655,7 +1655,7 @@ def _setup_telegram_auto_result():
 
     profile_name: str | None = None
     try:
-        hermes_home = str(get_hermes_home())
+        hermes_home = str(get_clara_home())
         if "/profiles/" in hermes_home:
             profile_name = hermes_home.rstrip("/").rsplit("/", 1)[-1]
     except Exception:
@@ -1875,13 +1875,13 @@ def _write_slack_manifest_and_instruct():
     """
     try:
         from clara_cli.slack_cli import _build_full_manifest
-        from clara_constants import get_hermes_home
+        from clara_constants import get_clara_home
 
         manifest = _build_full_manifest(
             bot_name="Hermes",
             bot_description="Your Hermes agent on Slack",
         )
-        target = Path(get_hermes_home()) / "slack-manifest.json"
+        target = Path(get_clara_home()) / "slack-manifest.json"
         target.parent.mkdir(parents=True, exist_ok=True)
         import json as _json
         target.write_text(
@@ -2128,7 +2128,7 @@ def _setup_webhooks():
     save_env_value("WEBHOOK_ENABLED", "true")
     print()
     print_success("Webhooks enabled! Next steps:")
-    from clara_constants import display_hermes_home as _dhh
+    from clara_constants import display_clara_home as _dhh
     print_info(f"   1. Define webhook routes in {_dhh()}/config.yaml")
     print_info("   2. Point your service (GitHub, GitLab, etc.) at:")
     print_info("      http://your-server:8644/webhooks/<route-name>")
@@ -2918,7 +2918,7 @@ def run_setup_wizard(args):
     quick_requested = bool(getattr(args, "quick", False))
 
     config = load_config()
-    hermes_home = get_hermes_home()
+    hermes_home = get_clara_home()
 
     # Back up existing config before setup modifies it (#3522)
     config_path = get_config_path()

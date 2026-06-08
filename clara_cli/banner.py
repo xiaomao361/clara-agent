@@ -11,7 +11,7 @@ import subprocess
 import threading
 import time
 from pathlib import Path
-from clara_constants import get_hermes_home
+from clara_constants import get_clara_home
 from typing import TYPE_CHECKING, Dict, List, Optional
 
 # rich and prompt_toolkit are imported lazily (inside the functions that use
@@ -231,7 +231,7 @@ def check_for_updates() -> Optional[int]:
     if behind but the count is unknown, ``0`` if up-to-date, or ``None`` if
     the check failed or doesn't apply. Cached for 6 hours.
     """
-    hermes_home = get_hermes_home()
+    hermes_home = get_clara_home()
     cache_file = hermes_home / ".update_check"
     embedded_rev = os.environ.get("HERMES_REVISION") or None
 
@@ -305,7 +305,7 @@ def _resolve_repo_dir() -> Optional[Path]:
     """
     repo_dir = Path(__file__).parent.parent.resolve()
     if not (repo_dir / ".git").exists():
-        hermes_home = get_hermes_home()
+        hermes_home = get_clara_home()
         repo_dir = hermes_home / "Clara Agent"
     return repo_dir if (repo_dir / ".git").exists() else None
 

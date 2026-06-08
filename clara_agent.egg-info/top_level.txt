@@ -1,14 +1,14 @@
 agent
 batch_runner
+clara_bootstrap
+clara_cli
+clara_constants
+clara_logging
+clara_state
+clara_time
 cli
 cron
 gateway
-hermes_bootstrap
-hermes_cli
-hermes_constants
-hermes_logging
-hermes_state
-hermes_time
 mcp_serve
 model_tools
 plugins
@@ -18,5 +18,4 @@ tools
 toolset_distributions
 toolsets
 trajectory_compressor
-tui_gateway
 utils

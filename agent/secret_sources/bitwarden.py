@@ -208,9 +208,9 @@ class FetchResult:
 
 def _hermes_bin_dir() -> Path:
     """Where Hermes stores its managed binaries.  Profile-aware."""
-    from clara_constants import get_hermes_home
+    from clara_constants import get_clara_home
 
-    return get_hermes_home() / "bin"
+    return get_clara_home() / "bin"
 
 
 def find_bws(*, install_if_missing: bool = False) -> Optional[Path]:

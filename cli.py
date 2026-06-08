@@ -165,7 +165,7 @@ _COMMAND_SPINNER_FRAMES = ("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧
 
 # Load .env from ~/.hermes/.env first, then project root as dev fallback.
 # User-managed env files should override stale shell exports on restart.
-from clara_constants import get_hermes_home, display_hermes_home
+from clara_constants import get_clara_home, display_clara_home
 from clara_cli.browser_connect import (
     DEFAULT_BROWSER_CDP_URL,
     is_browser_debug_ready,
@@ -175,7 +175,7 @@ from clara_cli.browser_connect import (
 from clara_cli.env_loader import load_hermes_dotenv
 from utils import base_url_host_matches
 
-_hermes_home = get_hermes_home()
+_hermes_home = get_clara_home()
 _project_env = Path(__file__).parent / '.env'
 load_hermes_dotenv(hermes_home=_hermes_home, project_env=_project_env)
 
@@ -1386,8 +1386,8 @@ def _run_state_db_auto_maintenance(session_db) -> None:
         return
     try:
         from clara_cli.config import load_config as _load_full_config
-        from clara_constants import get_hermes_home as _get_hermes_home
-        _hermes_home_maint = _get_hermes_home()
+        from clara_constants import get_clara_home as _get_clara_home
+        _hermes_home_maint = _get_clara_home()
 
         # One-time prune of empty TUI ghost sessions.
         try:
@@ -5741,7 +5741,7 @@ class HermesCLI:
         """
         from clara_cli.clipboard import save_clipboard_image
 
-        img_dir = get_hermes_home() / "images"
+        img_dir = get_clara_home() / "images"
         self._image_counter += 1
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
         img_path = img_dir / f"clip_{ts}_{self._image_counter}.png"
@@ -5872,7 +5872,7 @@ class HermesCLI:
             create_quick_snapshot, list_quick_snapshots,
             restore_quick_snapshot, prune_quick_snapshots,
         )
-        from clara_constants import display_hermes_home
+        from clara_constants import display_clara_home
 
         parts = command.split()
         subcmd = parts[1].lower() if len(parts) > 1 else "list"
@@ -5883,7 +5883,7 @@ class HermesCLI:
                 print("  No state snapshots yet.")
                 print("  Create one: /snapshot create [label]")
                 return
-            print(f"  State snapshots ({display_hermes_home()}/state-snapshots/):\n")
+            print(f"  State snapshots ({display_clara_home()}/state-snapshots/):\n")
             print(f"  {'#':>3}  {'ID':<35} {'Files':>5} {'Size':>10} {'Label'}")
             print(f"  {'─'*3}  {'─'*35} {'─'*5} {'─'*10} {'─'*20}")
             for i, s in enumerate(snaps, 1):
@@ -6292,7 +6292,7 @@ class HermesCLI:
             "Clara CLI Status",
             "",
             f"Session ID: {self.session_id}",
-            f"Path: {display_hermes_home()}",
+            f"Path: {display_clara_home()}",
         ]
         if title:
             lines.append(f"Title: {title}")
@@ -6524,10 +6524,10 @@ class HermesCLI:
     
     def _handle_profile_command(self):
         """Display active profile name and home directory."""
-        from clara_constants import display_hermes_home
+        from clara_constants import display_clara_home
         from clara_cli.profiles import get_active_profile_name
 
-        display = display_hermes_home()
+        display = display_clara_home()
         profile_name = get_active_profile_name()
 
         print()
@@ -7340,7 +7340,7 @@ class HermesCLI:
             return
 
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        saved_dir = get_hermes_home() / "sessions" / "saved"
+        saved_dir = get_clara_home() / "sessions" / "saved"
         try:
             saved_dir.mkdir(parents=True, exist_ok=True)
         except Exception as e:
@@ -8774,7 +8774,7 @@ class HermesCLI:
             print("  To start the gateway:")
             print("    python cli.py --gateway")
             print()
-            print(f"  Configuration file: {display_hermes_home()}/config.yaml")
+            print(f"  Configuration file: {display_clara_home()}/config.yaml")
             print()
             
         except Exception as e:
@@ -8784,7 +8784,7 @@ class HermesCLI:
             print("    1. Set environment variables:")
             print("       TELEGRAM_BOT_TOKEN=your_token")
             print("       DISCORD_BOT_TOKEN=your_token")
-            print(f"    2. Or configure settings in {display_hermes_home()}/config.yaml")
+            print(f"    2. Or configure settings in {display_clara_home()}/config.yaml")
             print()
     
     def process_command(self, command: str) -> bool:
@@ -9104,7 +9104,7 @@ class HermesCLI:
                 plugins = mgr.list_plugins()
                 if not plugins:
                     print("No plugins installed.")
-                    print(f"Drop plugin directories into {display_hermes_home()}/plugins/ to get started.")
+                    print(f"Drop plugin directories into {display_clara_home()}/plugins/ to get started.")
                 else:
                     print(f"Plugins ({len(plugins)}):")
                     for p in plugins:
@@ -10033,7 +10033,7 @@ class HermesCLI:
                 source = f" ({s['source']})" if s["source"] == "user" else ""
                 print(f"   {marker} {s['name']}{source} — {s['description']}")
             print("\n  Usage: /skin <name>")
-            print(f"  Custom skins: drop a YAML file in {display_hermes_home()}/skins/\n")
+            print(f"  Custom skins: drop a YAML file in {display_clara_home()}/skins/\n")
             return
 
         new_skin = parts[1].strip().lower()
@@ -15563,7 +15563,7 @@ class HermesCLI:
                 # and SQLite history. Ported from google-gemini/gemini-cli#19332.
                 if getattr(self, '_delete_session_on_exit', False):
                     try:
-                        from clara_constants import get_hermes_home as _ghh
+                        from clara_constants import get_clara_home as _ghh
                         _sessions_dir = _ghh() / "sessions"
                         _sid = self.agent.session_id
                         if self._session_db.delete_session(_sid, sessions_dir=_sessions_dir):

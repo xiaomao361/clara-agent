@@ -773,8 +773,8 @@ def create_profile(
     if clone_from is not None or clone_all or clone_config:
         if clone_from is None:
             # Default: clone from active profile
-            from clara_constants import get_hermes_home
-            source_dir = get_hermes_home()
+            from clara_constants import get_clara_home
+            source_dir = get_clara_home()
         else:
             clone_from = normalize_profile_name(clone_from)
             validate_profile_name(clone_from)
@@ -1287,8 +1287,8 @@ def get_active_profile_name() -> str:
     Returns the profile name if HERMES_HOME points into ``~/.hermes/profiles/<name>``.
     Returns ``"custom"`` if HERMES_HOME is set to an unrecognized path.
     """
-    from clara_constants import get_hermes_home
-    hermes_home = get_hermes_home()
+    from clara_constants import get_clara_home
+    hermes_home = get_clara_home()
     resolved = hermes_home.resolve()
 
     default_resolved = _get_default_hermes_home().resolve()

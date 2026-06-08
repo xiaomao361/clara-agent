@@ -390,9 +390,9 @@ def get_external_skills_dirs() -> List[Path]:
     if not isinstance(raw_dirs, list):
         return []
 
-    from clara_constants import get_hermes_home
+    from clara_constants import get_clara_home
 
-    hermes_home = get_hermes_home()
+    hermes_home = get_clara_home()
     local_skills = get_skills_dir().resolve()
     seen: Set[Path] = set()
     result = []
