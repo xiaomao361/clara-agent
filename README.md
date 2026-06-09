@@ -1,6 +1,6 @@
 # Clara Agent 💎
 
-**Your personal AI agent, built on Hermes runtime.**
+**Your personal AI agent for local-first use.**
 
 Clara is a personal AI assistant designed for local-first use. It runs in your terminal, connects to your preferred LLM providers (MiMo, DeepSeek, Grok, etc.), and can be extended with skills, tools, and messaging integrations.
 
@@ -78,6 +78,10 @@ python -m pytest tests/
 git pull
 pip install -e .
 ```
+
+## Acknowledgements
+
+Clara Agent is built on the [Hermes Agent](https://github.com/NousResearch/hermes-agent) open-source runtime by Nous Research.
 
 ## License
 

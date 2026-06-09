@@ -167,7 +167,7 @@ TOOLSETS = {
     },
     
     "messaging": {
-        "description": "Cross-platform messaging: send messages to Telegram, Discord, Slack, SMS, etc.",
+        "description": "Messaging: send messages to Feishu and other configured platforms",
         "tools": ["send_message"],
         "includes": []
     },
@@ -249,29 +249,11 @@ TOOLSETS = {
         "includes": [],
     },
 
-    "discord": {
-        "description": "Discord read and participate tools (fetch messages, search members, create threads)",
-        "tools": ["discord"],
-        "includes": [],
-    },
+    # "discord" toolset removed — not available in Clara fork
 
-    "discord_admin": {
-        "description": "Discord server management (list channels/roles, pin messages, assign roles)",
-        "tools": ["discord_admin"],
-        "includes": [],
-    },
+    # "discord_admin" toolset removed — not available in Clara fork
 
-    "yuanbao": {
-        "description": "Yuanbao platform tools - group info, member queries, DM, stickers",
-        "tools": [
-            "yb_query_group_info",
-            "yb_query_group_members",
-            "yb_send_dm",
-            "yb_search_sticker",
-            "yb_send_sticker",
-        ],
-        "includes": []
-    },
+    # "yuanbao" toolset removed — not available in Clara fork
 
     "feishu_doc": {
         "description": "Read Feishu/Lark document content",
@@ -288,15 +270,7 @@ TOOLSETS = {
         "includes": []
     },
 
-    "spotify": {
-        "description": "Native Spotify playback, search, playlist, album, and library tools",
-        "tools": [
-            "spotify_playback", "spotify_devices", "spotify_queue", "spotify_search",
-            "spotify_playlists", "spotify_albums", "spotify_library",
-        ],
-        "includes": []
-    },
-
+    # "spotify" toolset removed — not available in Clara fork
 
     # Scenario-specific toolsets
     
@@ -377,11 +351,11 @@ TOOLSETS = {
 
     "hermes-cron": {
         # Mirrors hermes-cli so cron's "default" toolset is the same set of
-        # core tools users see interactively — then `hermes tools` filters
+        # core tools users see interactively — then `clara tools` filters
         # them down per the platform config. _DEFAULT_OFF_TOOLSETS (moa,
         # homeassistant) are excluded by _get_platform_tools() unless
         # the user explicitly enables them.
-        "description": "Default cron toolset - same core tools as hermes-cli; gated by `hermes tools`",
+        "description": "Default cron toolset - same core tools as clara-cli; gated by `clara tools`",
         "tools": _HERMES_CORE_TOOLS,
         "includes": []
     },

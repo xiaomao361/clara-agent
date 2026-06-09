@@ -589,7 +589,13 @@ async def _send_to_platform(platform, pconfig, chat_id, message, thread_id=None,
     """
     from gateway.config import Platform
     from gateway.platforms.base import BasePlatformAdapter, utf16_len
-    from gateway.platforms.slack import SlackAdapter
+
+    # Slack adapter import is optional (platform may have been removed from this fork)
+    try:
+        from gateway.platforms.slack import SlackAdapter
+        _slack_available = True
+    except ImportError:
+        _slack_available = False
 
     # Telegram adapter import is optional (requires python-telegram-bot)
     try:
@@ -607,7 +613,7 @@ async def _send_to_platform(platform, pconfig, chat_id, message, thread_id=None,
 
     media_files = media_files or []
 
-    if platform == Platform.SLACK and message:
+    if platform == Platform.SLACK and message and _slack_available:
         try:
             slack_adapter = SlackAdapter.__new__(SlackAdapter)
             message = slack_adapter.format_message(message)
@@ -618,8 +624,9 @@ async def _send_to_platform(platform, pconfig, chat_id, message, thread_id=None,
     # built-in platforms; from PlatformEntry.max_message_length for plugins).
     _MAX_LENGTHS = {
         Platform.TELEGRAM: TelegramAdapter.MAX_MESSAGE_LENGTH if _telegram_available else 4096,
-        Platform.SLACK: SlackAdapter.MAX_MESSAGE_LENGTH,
     }
+    if _slack_available:
+        _MAX_LENGTHS[Platform.SLACK] = SlackAdapter.MAX_MESSAGE_LENGTH
     if _feishu_available:
         _MAX_LENGTHS[Platform.FEISHU] = FeishuAdapter.MAX_MESSAGE_LENGTH
 
@@ -1124,16 +1131,19 @@ async def _send_signal(extra, chat_id, message, media_files=None):
     except ImportError:
         return {"error": "httpx not installed"}
 
-    from gateway.platforms.signal_rate_limit import (
-        SIGNAL_BATCH_PACING_NOTICE_THRESHOLD,
-        SIGNAL_MAX_ATTACHMENTS_PER_MSG,
-        SIGNAL_RATE_LIMIT_MAX_ATTEMPTS,
-        _extract_retry_after_seconds,
-        _format_wait,
-        _is_signal_rate_limit_error,
-        _signal_send_timeout,
-        get_scheduler,
-    )
+    try:
+        from gateway.platforms.signal_rate_limit import (
+            SIGNAL_BATCH_PACING_NOTICE_THRESHOLD,
+            SIGNAL_MAX_ATTACHMENTS_PER_MSG,
+            SIGNAL_RATE_LIMIT_MAX_ATTEMPTS,
+            _extract_retry_after_seconds,
+            _format_wait,
+            _is_signal_rate_limit_error,
+            _signal_send_timeout,
+            get_scheduler,
+        )
+    except (ImportError, ModuleNotFoundError):
+        return {"error": "Signal adapter module not available in this Clara build."}
 
     try:
         http_url = extra.get("http_url", "http://127.0.0.1:8080").rstrip("/")
