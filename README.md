@@ -1,15 +1,19 @@
 # Clara Agent 💎
 
-**Your personal AI agent for local-first use.**
+**A personal AI agent built on the [Hermes Agent](https://github.com/NousResearch/hermes-agent) open-source runtime.**
 
-Clara is a personal AI assistant designed for local-first use. It runs in your terminal, connects to your preferred LLM providers (MiMo, DeepSeek, Grok, etc.), and can be extended with skills, tools, and messaging integrations.
+Clara is a fork of Hermes Agent, trimmed and rebranded for personal local-first use.
+It retains Hermes's core agent loop, tool system, and skill framework while focusing
+on a smaller set of model providers and a single messaging gateway (Feishu/Lark).
 
 ## Quick Start
 
 ```bash
-# Install
-git clone <repo-url> clara-agent
+# Clone
+git clone git@github.com:xiaomao361/clara-agent.git
 cd clara-agent
+
+# Install
 pip install -e .
 
 # Configure
@@ -21,18 +25,25 @@ clara                    # Interactive chat
 clara -z "Hello"         # One-shot mode
 clara model              # Select model
 clara config             # View configuration
+clara doctor             # Check setup
 ```
 
-## Features
+## What Clara Keeps from Hermes
 
-- **Terminal Interface** — Rich CLI with streaming, tool previews, and session management
-- **Multi-Model Support** — MiMo, DeepSeek, Grok, and any OpenAI-compatible provider
-- **Tool Calling** — File operations, web search, code execution, browser automation
-- **Skills System** — Extensible skill library with auto-creation and self-improvement
-- **Memory** — Persistent memory across sessions via local markdown files
-- **MCP Integration** — Model Context Protocol for external tool servers
-- **Cron Jobs** — Scheduled tasks with delivery to messaging platforms
-- **Feishu Gateway** — Connect to Feishu/Lark messaging
+- **Agent loop** — the same AIAgent conversation engine with tool calling
+- **Tool system** — terminal, file, web search, browser, skills, MCP, cron
+- **Skills framework** — bundled + installable skills with auto-creation
+- **Session management** — SQLite-backed session history with FTS5 search
+- **Gateway architecture** — Feishu/Lark messaging (other platforms removed)
+- **Plugin system** — model providers, web search, browser backends
+
+## What Clara Changes
+
+- **Branding** — Clara CLI, `~/.clara-agent/` home, diamond logo
+- **Model providers** — DeepSeek, Xiaomi MiMo, xAI/Grok, OpenAI-compatible
+- **Messaging** — Feishu only (Telegram, Discord, Slack, WhatsApp, etc. removed)
+- **Packaging** — removed tui_gateway, acp_adapter, optional-skills, locales
+- **Doctor** — lightweight Clara-specific diagnostics instead of full Hermes doctor
 
 ## Configuration
 
@@ -43,46 +54,61 @@ clara config             # View configuration
 
 ## Model Providers
 
-Clara supports any OpenAI-compatible provider:
+Clara supports any OpenAI-compatible provider. Built-in providers:
 
 ```bash
-# Set API key in ~/./.env
-DEEPSEEK_API_KEY=your_key
-XIAOMI_API_KEY=your_key
-XAI_API_KEY=your_key
+# Set API key in ~/.clara-agent/.env
+DEEPSEEK_API_KEY=sk-...
+XIAOMI_API_KEY=...
+XAI_API_KEY=xai-...
 
 # Select model
 clara model
 ```
 
+## Feishu Gateway
+
+Clara connects to Feishu/Lark for messaging:
+
+```bash
+# Set in ~/.clara-agent/.env
+FEISHU_APP_ID=cli_...
+FEISHU_APP_SECRET=...
+FEISHU_HOME_CHANNEL=oc_...
+
+# Start gateway
+clara gateway start
+```
+
 ## Skills
 
 ```bash
-# List installed skills
-clara skills list
-
-# Install a skill
-clara skills install <skill-name>
-
-# Create a new skill
-clara skills create
+clara skills list              # List installed skills
+clara skills install <name>    # Install a skill
+clara skills create            # Create a new skill
 ```
 
 ## Development
 
 ```bash
-# Run tests
-python -m pytest tests/
+# Run from source
+python -m clara_cli.main
 
-# Update Clara
-git pull
-pip install -e .
+# Compile check
+python -m compileall -q clara_cli gateway tools agent cron
+
+# Build package
+python -m build --sdist --wheel
 ```
 
 ## Acknowledgements
 
-Clara Agent is built on the [Hermes Agent](https://github.com/NousResearch/hermes-agent) open-source runtime by Nous Research.
+Clara Agent is a personal fork of [Hermes Agent](https://github.com/NousResearch/hermes-agent)
+by [Nous Research](https://nousresearch.com). The core agent loop, tool system, skill framework,
+and gateway architecture are all from Hermes. Clara trims the platform surface and rebrands
+for personal use — it would not exist without the excellent open-source foundation that Hermes provides.
 
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+Hermes Agent is also MIT licensed.

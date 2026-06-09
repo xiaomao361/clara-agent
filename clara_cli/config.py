@@ -1976,9 +1976,8 @@ DEFAULT_CONFIG = {
         # Acknowledged supply-chain security advisories. Each entry is the
         # ID of an advisory the user has read and acted on (uninstalled the
         # compromised package, rotated credentials). Acked advisories no
-        # longer trigger the startup banner. Add via `clara doctor --ack
-        # <id>`; remove by editing the list directly. See
-        # ``clara_cli/security_advisories.py`` for the catalog.
+        # longer trigger the startup banner. Managed via `clara config`
+        # or by editing the list directly.
         "acked_advisories": [],
         # Allow Hermes to lazy-install opt-in backend packages from PyPI
         # the first time the user enables a backend that needs them

@@ -13507,7 +13507,7 @@ def main():
     auth_add = auth_subparsers.add_parser("add", help="Add a pooled credential")
     auth_add.add_argument(
         "provider",
-        help="Provider id (for example: anthropic, openai-codex, openrouter)",
+        help="Provider id (for example: deepseek, xai, xiaomi)",
     )
     auth_add.add_argument(
         "--type",
@@ -13921,22 +13921,13 @@ def main():
     # =========================================================================
     doctor_parser = subparsers.add_parser(
         "doctor",
-        help="Check configuration and dependencies",
-        description="Diagnose issues with Clara Agent setup",
+        help="Lightweight check of Clara config, keys, and gateway",
+        description="Lightweight check of Clara config, keys, Feishu gateway, and service status.",
     )
     doctor_parser.add_argument(
         "--fix", action="store_true", help="Attempt to fix issues automatically"
     )
-    doctor_parser.add_argument(
-        "--ack",
-        metavar="ADVISORY_ID",
-        default=None,
-        help=(
-            "Acknowledge a security advisory by ID and exit. After ack, the "
-            "advisory will no longer trigger startup banners. Run `hermes "
-            "doctor` first to see active advisories and their IDs."
-        ),
-    )
+    # --ack removed — Clara does not have a security advisory system
     doctor_parser.set_defaults(func=cmd_doctor)
 
     # =========================================================================
@@ -14628,13 +14619,10 @@ Examples:
     # =========================================================================
     memory_parser = subparsers.add_parser(
         "memory",
-        help="Configure external memory provider",
+        help="Configure memory provider",
         description=(
             "Set up and manage external memory provider plugins.\n\n"
-            "Available providers: honcho, openviking, mem0, hindsight,\n"
-            "holographic, retaindb, byterover.\n\n"
-            "Only one external provider can be active at a time.\n"
-            "Built-in memory (MEMORY.md/USER.md) is always active."
+            "Clara uses local markdown memory (MEMORY.md/USER.md) by default."
         ),
     )
     memory_sub = memory_parser.add_subparsers(dest="memory_command")
@@ -14838,16 +14826,10 @@ Examples:
     # =========================================================================
     computer_use_parser = subparsers.add_parser(
         "computer-use",
-        help="Manage the Computer Use (cua-driver) backend (macOS)",
+        help="Manage Computer Use backend (macOS)",
         description=(
-            "Install or check the cua-driver binary used by the\n"
-            "`computer_use` toolset. macOS-only.\n\n"
-            "Use `clara computer-use install` to fetch and run the\n"
-            "upstream cua-driver installer. This is equivalent to the\n"
-            "post-setup hook that `clara tools` runs when you first\n"
-            "enable the Computer Use toolset, and is a stable target\n"
-            "for re-running the install if it didn't fire (e.g. when\n"
-            "toggling the toolset on a returning-user setup)."
+            "Install or check the cua-driver binary used by the "
+            "`computer_use` toolset. macOS-only."
         ),
     )
     computer_use_sub = computer_use_parser.add_subparsers(dest="computer_use_action")
